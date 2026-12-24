@@ -72,7 +72,6 @@ policykit-1-gnome
 gvfs
 gvfs-backends
 gvfs-fuse
-gvfs-mtp
 mtp-tools
 gtk2-engines-murrine
 gnome-themes-extra
@@ -83,7 +82,6 @@ calamares-settings-debian
 
 # --- 4GB RAM + HDD Speed Optimization ---
 zram-tools
-preload
 earlyoom
 
 # --- Student, Cyber Cafe, e-Mitra & General Daily Essentials ---
@@ -204,7 +202,6 @@ fi
 # 6. Enable Essential Services & Firewall, Disable Useless Background Bloat
 systemctl enable zramswap.service 2>/dev/null || true
 systemctl enable earlyoom.service 2>/dev/null || true
-systemctl enable preload.service 2>/dev/null || true
 systemctl enable cups.service 2>/dev/null || true
 systemctl enable bluetooth.service 2>/dev/null || true
 systemctl enable ufw.service 2>/dev/null || true
