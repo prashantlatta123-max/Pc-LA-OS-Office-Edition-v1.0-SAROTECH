@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Sarotech LA OS
+Description=Sarotech LA OS Yellow-Red Minimal Morph Boot Animation
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/la-os
+ScriptFile=/usr/share/plymouth/themes/la-os/la-os.script

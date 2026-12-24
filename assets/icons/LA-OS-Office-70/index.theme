@@ -1,0 +1,19 @@
+[Icon Theme]
+Name=LA-OS-Office-70
+Comment=Sarotech LA OS Office Edition - 70% Tweaked Icon Pack by Prashant Latta
+Inherits=Adwaita,hicolor
+Directories=256x256/apps,256x256/places
+
+[256x256/apps]
+Size=256
+MinSize=16
+MaxSize=512
+Context=Applications
+Type=Scalable
+
+[256x256/places]
+Size=256
+MinSize=16
+MaxSize=512
+Context=Places
+Type=Scalable

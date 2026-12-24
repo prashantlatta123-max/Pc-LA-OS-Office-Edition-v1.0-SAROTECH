@@ -1,0 +1,38 @@
+Window.SetBackgroundTopColor(0.0, 0.0, 0.0);
+Window.SetBackgroundBottomColor(0.0, 0.0, 0.0);
+
+total_frames = 60;
+loop_start   = 31;
+speed_div    = 2;
+
+for (i = 1; i <= total_frames; i++) {
+    if (i < 10)
+        num = "00" + i;
+    else if (i < 100)
+        num = "0" + i;
+    else
+        num = "" + i;
+
+    frames[i] = Image("frame-" + num + ".png");
+}
+
+logo_sprite = Sprite();
+logo_sprite.SetImage(frames[1]);
+logo_sprite.SetX(Window.GetWidth() / 2 - frames[1].GetWidth() / 2);
+logo_sprite.SetY(Window.GetHeight() / 2 - frames[1].GetHeight() / 2);
+
+tick = 0;
+current_frame = 1;
+
+fun refresh_callback() {
+    tick++;
+    if (tick % speed_div == 0) {
+        logo_sprite.SetImage(frames[current_frame]);
+        current_frame++;
+        if (current_frame > total_frames) {
+            current_frame = loop_start;
+        }
+    }
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
