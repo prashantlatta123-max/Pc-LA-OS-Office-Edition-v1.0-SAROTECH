@@ -16,15 +16,20 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h
 
-      - name: Install Live-Build Dependencies
+      - name: Build LA OS ISO inside Debian Bookworm
         run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso isolinux syslinux-common grub-efi-amd64-bin grub-pc-bin mtools
-
-      - name: Run Master Build Script
-        run: |
-          chmod +x build-la-os-master.sh
-          ./build-la-os-master.sh
+          docker run --rm --privileged \
+            -v "${{ github.workspace }}:/build" \
+            -w /build \
+            debian:bookworm \
+            bash -c "
+              set -e
+              apt-get update
+              apt-get install -y sudo live-build debootstrap squashfs-tools xorriso isolinux syslinux-common grub-efi-amd64-bin grub-pc-bin mtools ca-certificates
+              chmod +x build-la-os-master.sh
+              ./build-la-os-master.sh
+              chmod 644 LA-OS-Office-Edition-v1.0-amd64.iso
+            "
 
       - name: Upload Sarotech LA OS ISO Artifact
         uses: actions/upload-artifact@v4
